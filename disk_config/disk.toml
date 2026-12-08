@@ -1,3 +1,2 @@
-[[customizations.filesystem]]
-mountpoint = "/"
-minsize = "20 GiB"
+# VM disk settings. Size is left to the builder: btrfs does not take
+# filesystem size customizations.
