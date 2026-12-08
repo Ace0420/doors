@@ -118,7 +118,8 @@ jobs:
   boot-test:
     name: Boot test in a VM
     needs: build
-    if: inputs.upload-to-s3 != true && github.event_name != 'pull_request' && inputs.platform == 'amd64'
+    # Runs even if the ISO fails, as long as the VM disk was built
+    if: ${{ !cancelled() && inputs.upload-to-s3 != true && github.event_name != 'pull_request' && inputs.platform == 'amd64' }}
     runs-on: ubuntu-26.04
     permissions:
       contents: read
